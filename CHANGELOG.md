@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/compare/v1.0.1...v1.1.0) (2026-12-02)
+
+
+### Features
+
+* add the UniFi firewall parsing pack ([#3](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/issues/3)) ([7d52eff](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/commit/7d52eff1f3439c71dcbda54f3a11719951131022))
+
 ## [1.0.1](https://github.com/jpe-cribl/cc-stream-pack-template/compare/v1.0.0...v1.0.1) (2026-11-10)
 
 
