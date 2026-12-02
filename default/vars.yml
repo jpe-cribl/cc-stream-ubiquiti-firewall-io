@@ -1,0 +1,11 @@
+ocsf_enabled:
+  type: boolean
+  description: Adds an OCSF 1.3.0 Network Activity (class 4001) object to each parsed event.
+  value: "false"
+  tags: ubiquiti,firewall,ocsf
+
+cim_enabled:
+  type: boolean
+  description: Adds Splunk CIM Network_Traffic fields to each parsed event.
+  value: "false"
+  tags: ubiquiti,firewall,cim

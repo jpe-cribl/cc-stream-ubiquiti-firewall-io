@@ -1,0 +1,181 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Extracts UniFi gateway kernel firewall fields while preserving the original
+  syslog line. OCSF and Splunk CIM mappings are optional pack variables.
+functions:
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\[(?<fw_chain>[A-Za-z0-9_]+)-[A-Z]+-[0-9A-Za-z]+\]/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\[[A-Za-z0-9_]+-(?<fw_action_code>[A-Z]+)-[0-9A-Za-z]+\]/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\[[A-Za-z0-9_]+-[A-Z]+-(?<fw_rule>[0-9A-Za-z]+)\]/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bIN=(?<fw_in>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bOUT=(?<fw_out>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bSRC=(?<fw_src>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bDST=(?<fw_dst>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bLEN=(?<fw_len>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bPROTO=(?<fw_proto>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bSPT=(?<fw_spt>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bDPT=(?<fw_dpt>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bTTL=(?<fw_ttl>\S+)/
+  - id: regex_extract
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      source: _raw
+      iterations: 1
+      overwrite: false
+      regex: /\bMAC=(?<fw_mac>\S+)/
+  - id: eval
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw)'
+    disabled: false
+    conf:
+      add:
+        - name: fw_len
+          value: "fw_len !== undefined ? Number(fw_len) : fw_len"
+        - name: fw_spt
+          value: "fw_spt !== undefined ? Number(fw_spt) : fw_spt"
+        - name: fw_dpt
+          value: "fw_dpt !== undefined ? Number(fw_dpt) : fw_dpt"
+        - name: fw_ttl
+          value: "fw_ttl !== undefined ? Number(fw_ttl) : fw_ttl"
+        - name: fw_action
+          value: "fw_action_code === 'A' ? 'allow' : fw_action_code === 'D' ? 'deny' : fw_action_code === 'R' ? 'reject' : 'unknown'"
+  - id: eval
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw) && C.vars.ocsf_enabled === true'
+    disabled: false
+    conf:
+      add:
+        - name: ocsf
+          value: >-
+            ({
+              class_uid: 4001,
+              category_uid: 4,
+              activity_id: 6,
+              type_uid: 400106,
+              severity_id: 1,
+              time: Number(_time) * 1000,
+              action_id: fw_action === 'allow' ? 1 : fw_action === 'deny' || fw_action === 'reject' ? 2 : 0,
+              disposition_id: fw_action === 'allow' ? 1 : fw_action === 'deny' || fw_action === 'reject' ? 2 : 0,
+              src_endpoint: { ip: fw_src, port: fw_spt },
+              dst_endpoint: { ip: fw_dst, port: fw_dpt },
+              connection_info: { protocol_name: typeof fw_proto === 'string' ? fw_proto.toLowerCase() : undefined },
+              traffic: { packets: 1, bytes: fw_len },
+              metadata: {
+                version: '1.3.0',
+                product: { vendor_name: 'Ubiquiti', name: 'UniFi Gateway' }
+              },
+              unmapped: {
+                chain: fw_chain,
+                rule: fw_rule,
+                in_interface: fw_in,
+                out_interface: fw_out
+              }
+            })
+  - id: eval
+    filter: '/\[[A-Za-z0-9_]+-[A-Z]+-[0-9A-Za-z]+\] IN=/.test(_raw) && C.vars.cim_enabled === true'
+    disabled: false
+    conf:
+      add:
+        - name: action
+          value: "fw_action === 'allow' ? 'allowed' : fw_action === 'deny' || fw_action === 'reject' ? 'blocked' : undefined"
+        - name: src
+          value: fw_src
+        - name: src_port
+          value: fw_spt
+        - name: dest
+          value: fw_dst
+        - name: dest_port
+          value: fw_dpt
+        - name: transport
+          value: "typeof fw_proto === 'string' ? fw_proto.toLowerCase() : undefined"
+        - name: bytes
+          value: fw_len
+        - name: rule
+          value: fw_rule
+        - name: vendor_product
+          value: "'Ubiquiti UniFi Gateway'"
