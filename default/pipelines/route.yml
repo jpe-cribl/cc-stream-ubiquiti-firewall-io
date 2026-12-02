@@ -2,19 +2,18 @@ id: default
 groups: {}
 comments: []
 routes:
-  # Demo route. Replace with your real routes when scaffolding a new pack.
   # Validator rules:
   #   - id and pipeline must be descriptive (no 'main', no 'route1')
   #   - filter must be a real expression (not literally 'false' / '0')
   #   - output MUST be __group (not input_id)
-  - id: passthrough
-    name: Demo Passthrough
+  - id: ubiquiti_firewall
+    name: Ubiquiti Firewall
     final: true
     disabled: false
-    pipeline: passthrough
-    description: "Demo route — replace when scaffolding a new pack."
+    pipeline: ubiquiti_firewall
+    description: Parse UniFi gateway kernel firewall syslog.
     enableOutputExpression: false
     targetContext: group
-    filter: "datatype=='cribl-demo'"
+    filter: "sourcetype=='ubiquiti:firewall'"
     clones: []
     output: __group

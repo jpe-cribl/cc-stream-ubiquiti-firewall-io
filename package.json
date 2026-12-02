@@ -1,15 +1,15 @@
 {
-  "name": "cc-stream-demo-io",
+  "name": "cc-stream-ubiquiti-firewall-io",
   "version": "1.0.1",
   "minLogStreamVersion": "4.16.0",
-  "author": "dryvist <hello@dryvist.example>",
-  "description": "Demo passthrough pack — replace name/displayName/description/author when scaffolding from this template.",
-  "displayName": "Cribl Stream Demo Pack",
+  "author": "Cribl Stream Pack Maintainers",
+  "description": "Parses UniFi gateway kernel firewall syslog into structured fields, with optional OCSF and Splunk CIM mappings.",
+  "displayName": "Ubiquiti Firewall Syslog",
   "tags": {
     "streamtags": [
-      "replace",
-      "with",
-      "tags"
+      "ubiquiti",
+      "firewall",
+      "syslog"
     ],
     "dataType": [
       "logs"

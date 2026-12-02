@@ -1,0 +1,13 @@
+[
+  {
+    "_raw": "<4>Nov 28 12:00:00 gw kernel: [WAN_LOCAL-D-2147483647] IN=eth8 OUT= MAC=00:00:5e:00:53:01:00:00:5e:00:53:02:08:00 SRC=198.51.100.7 DST=203.0.113.10 LEN=60 TOS=0x00 PREC=0x00 TTL=52 ID=0 DF PROTO=TCP SPT=51515 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0",
+    "fw_chain": "WAN_LOCAL",
+    "fw_action": "deny",
+    "fw_rule": "2147483647",
+    "fw_src": "198.51.100.7",
+    "fw_dst": "203.0.113.10",
+    "fw_dpt": 22,
+    "fw_proto": "TCP",
+    "fw_len": 60
+  }
+]

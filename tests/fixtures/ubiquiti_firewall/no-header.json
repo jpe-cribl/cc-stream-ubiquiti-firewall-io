@@ -1,0 +1,9 @@
+[
+  {
+    "_raw": "<6>Nov 28 12:00:02 gw dhcpd: DHCPACK on 192.0.2.30 to 00:00:5e:00:53:05",
+    "_time": 1764331202,
+    "host": "gw",
+    "source": "syslog",
+    "sourcetype": "ubiquiti:firewall"
+  }
+]
