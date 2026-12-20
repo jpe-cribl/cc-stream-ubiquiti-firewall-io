@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/compare/v1.1.0...v1.1.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **routes:** add terminal default catch-all route ([#12](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/issues/12)) ([e42d51d](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/commit/e42d51d014bffa00329fbbc22d89cee37da8ca7b))
+
 ## [1.1.0](https://github.com/jpe-cribl/cc-stream-ubiquiti-firewall-io/compare/v1.0.1...v1.1.0) (2026-12-02)
 
 
